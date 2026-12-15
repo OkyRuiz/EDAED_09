@@ -13,7 +13,7 @@ base <- readRDS("data/limpio/personas.rds")
 p <- base[!is.na(base$n_canciones), ]
 icc <- read.csv("out/tablas/icc.csv")
 dir.create("out", showWarnings = FALSE)
-verde <- "#127A3A"; gris <- "grey35"
+verde <- "#7A1F3D"; gris <- "grey35"
 num <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
 rho <- function(x, y) { t <- suppressWarnings(cor.test(as.numeric(x), y, method = "spearman"))
   c(r = unname(t$estimate), p = t$p.value) }
@@ -57,10 +57,10 @@ ve <- round(100 * acp$sdev^2 / sum(acp$sdev^2))
 pts <- data.frame(acp$x[, 1:2], codigo = sub("G09-", "", p$codigo))
 atip <- pts$codigo[which.max(sqrt(pts$PC1^2 + pts$PC2^2))]
 fl <- data.frame(x = acp$rotation[, 1] * 5, y = acp$rotation[, 2] * 5, rasgo = es)
-f6 <- ggplot(pts, aes(PC1, PC2)) + geom_point(size = 4, colour = ifelse(pts$codigo == atip, "#C2410C", verde)) +
+f6 <- ggplot(pts, aes(PC1, PC2)) + geom_point(size = 4, colour = ifelse(pts$codigo == atip, "#B7791F", verde)) +
   geom_segment(data = fl, aes(0, 0, xend = x, yend = y), inherit.aes = FALSE, colour = "grey60", arrow = arrow(length = unit(4, "mm"))) +
   geom_text(data = fl, aes(x * 1.17, y * 1.17, label = rasgo), inherit.aes = FALSE, size = 7, colour = gris) +
-  geom_text(data = pts[pts$codigo == atip, ], aes(label = codigo), vjust = -1, size = 9, fontface = "bold", colour = "#C2410C") +
+  geom_text(data = pts[pts$codigo == atip, ], aes(label = codigo), vjust = -1, size = 9, fontface = "bold", colour = "#B7791F") +
   scale_x_continuous(expand = expansion(.1)) +
   labs(x = paste0("Componente 1 (", ve[1], " %)"), y = paste0("Componente 2 (", ve[2], " %)")) + tema
 a <- p[p$codigo == paste0("G09-", atip), ]
@@ -79,7 +79,7 @@ bloque <- function(titulo, x, y, w, h) { marco(x, y, w, h)
   texto(titulo, x + .008, y - .009, 34, col = "white", neg = TRUE, just = c("left", "center")) }
 
 # Titulo y autores
-grid.rect(0, 1, 1, .058, just = c("left", "top"), gp = gpar(fill = "#0B3D1F", col = NA))
+grid.rect(0, 1, 1, .058, just = c("left", "top"), gp = gpar(fill = "#3E0F22", col = NA))
 texto("Una misma persona escucha de todo: la valencia varía más\ndentro de cada lista que entre personas", .5, .995, 66,
       col = "white", neg = TRUE, just = c("center", "top"))
 texto(integrantes, .5, .938, 28, neg = TRUE, just = c("center", "top"))
@@ -109,7 +109,7 @@ pasos <- c("Listas de Spotify\n(solo el ID de\ncada canción) [1]",
   paste0("MusicBrainz [4]\ngénero y país\ncompletos: ", pct(canciones$genero)),
   "Resumen por persona\n+ encuesta\n(análisis en R [5])")
 for (i in seq_along(pasos)) { x <- .042 + (i - 1) * .188
-  grid.roundrect(x, .761, .164, .042, just = c("left", "top"), gp = gpar(fill = "#E8F5EC", col = verde, lwd = 3))
+  grid.roundrect(x, .761, .164, .042, just = c("left", "top"), gp = gpar(fill = "#F7ECEF", col = verde, lwd = 3))
   texto(pasos[i], x + .082, .74, 22, just = c("center", "center"))
   if (i < 5) grid.lines(c(x + .166, x + .186), c(.74, .74), arrow = arrow(length = unit(5, "mm"), type = "closed"), gp = gpar(fill = verde, col = verde, lwd = 4)) }
 
