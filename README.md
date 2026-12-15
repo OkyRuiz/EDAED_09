@@ -19,6 +19,7 @@ Para reproducir las cifras del póster: correr 02, 03 y 04 en ese orden.
 
 ## Declaración de uso de IA
 Se usó Claude (Anthropic) para planear el trabajo, escribir y depurar el código en R, hacer el análisis y redactar un primer borrador del póster.
+Verificado manualmente por el grupo: el idioma de las canciones revisadas.
 
 Repositorio del código: https://github.com/OkyRuiz/EDAED_09
 
