@@ -15,10 +15,10 @@ Para reproducir las cifras del póster: correr 02, 03 y 04 en ese orden.
 ## Fuentes
 - Spotify: solo el identificador de cada canción, leído de la página pública de inserción de cada lista (no es la API oficial).
 - ReccoBeats: rasgos de audio. Deezer: popularidad (rank), fecha y contenido explícito. MusicBrainz: género y país del artista.
-- Idioma: el grupo revisó el idioma de las canciones manualmente.
+- Idioma: propuesta hecha con IA; el grupo revisó canciones clasificadas como "otro" y varias dudosas.
 
 ## Declaración de uso de IA
-Se usó Claude (Anthropic) para planear el trabajo, depurar el código en R, hacer el primer análisis y redactar un primer borrador del póster.
+Se usó Claude (Anthropic) para planear el trabajo, escribir y depurar el código en R, hacer el análisis y redactar un primer borrador del póster.
 
 Repositorio del código: https://github.com/OkyRuiz/EDAED_09
 
